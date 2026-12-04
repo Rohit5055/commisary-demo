@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153d36">
+<title>Commissary counter · Training</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./counter.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><strong>Commissary counter</strong><span>Training terminal</span></div></header>
+<main class="wrap">
+<p class="notice"><b>Demonstration only.</b> Use test cards and fictional funds. This browser keeps its own records.</p>
+<div class="heading"><h1>Counter workspace</h1><span id="offline" role="status">Preparing offline access…</span></div>
+<div class="grid">
+<aside>
+<section><h2>Find an account</h2><form id="lookup"><label for="uid">RFID card ID</label><input id="uid" autocomplete="off" maxlength="64" placeholder="Scan or type a card ID" required>
+<button type="submit">Open account</button></form><button id="sample" class="soft">Use sample card</button></section>
+<details><summary>Assign a test card</summary><form id="enroll"><p>Creates a new fictional account with a zero balance.</p><label for="newuid">Unused test card ID</label><input id="newuid" required maxlength="64" autocomplete="off"><button>Assign card</button></form></details>
+</aside>
+<div>
+<section id="welcome"><h2>Ready for a card</h2><p>Tap a test card with the cursor in the RFID field, or choose <b>Use sample card</b> to try the counter without a reader.</p></section>
+<div id="active" hidden>
+<section class="account"><div class="heading"><h2 id="account"></h2><button id="close" class="soft">Close account</button></div><div class="balances"><div><span>Account balance</span><strong id="balance"></strong></div><div><span>Weekly allowance left</span><strong id="left"></strong></div></div>
+<p id="week"></p></section>
+<section><h2>Counter transaction</h2><div class="switch"><button id="buyTab" aria-pressed="true">Purchase</button><button id="depTab" aria-pressed="false">Deposit</button></div>
+<form id="purchase"><label for="item">Commissary item</label><select id="item"></select><label for="qty">Quantity</label><input id="qty" type="number" value="1" min="1" max="999" step="1" required><button id="buy">Confirm purchase</button></form>
+<form id="deposit" hidden><label for="amount">Cash received (₱)</label><input id="amount" inputmode="decimal" placeholder="0.00" required><label for="ref">Deposit receipt reference</label><input id="ref" placeholder="e.g. TEST-001" maxlength="40" required><button>Confirm deposit</button></form>
+</section>
+<section><h2>Recent entries</h2><ul id="history"></ul></section>
+</div></div></div>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+</main>
+</body></html>
